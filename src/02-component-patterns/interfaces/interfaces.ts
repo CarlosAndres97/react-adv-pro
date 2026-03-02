@@ -1,9 +1,10 @@
-import type { ReactElement, JSX } from "react";
+import type {  JSX } from "react";
+import type { ProductCardProps } from "../components/ProductCard";
+import type { Props as ProductTitleProps } from "../components/ProductTitle";
+import type { Props as ProductImageProps } from "../components/ProductImage";
+import type { Props as ProductButtonProps } from "../components/ProductButtons";
 
-export interface ProductCardProps {
-  product: Product;
-  children?: ReactElement | ReactElement[];
-}
+
 
 export interface Product {
   id: string;
@@ -19,7 +20,7 @@ export interface ProductContextProps {
 
 export interface ProductCardHOCProps {
   ({ children, product }: ProductCardProps): JSX.Element;
-  Title: ({ title }: { title?: string }) => JSX.Element;
-  Image:({img}:{ img?: string }) => JSX.Element;
-  Buttons: () => JSX.Element;
+  Title:  ( Props: ProductTitleProps ) => JSX.Element;
+  Image:  ( Props: ProductImageProps ) => JSX.Element;
+  Buttons:( Props: ProductButtonProps) => JSX.Element;
 }
